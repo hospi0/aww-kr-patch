@@ -11,7 +11,7 @@ v0.91 빌드 절차(2026-10-03):
      python tools/fix_punct_space.py    build/v091/track01_v091.bin --write   # 문장부호 뒤 공백(제자리)
      python tools/build_exam.py         build/v091/track01_v091.bin --align-only --write   # 시험 숫자 정렬
   3) python tools/make_dist.py
-v0.92 (2026-12-27): python tools/lec_build.py → python tools/build_v092.py → python tools/make_dist.py
+v0.92 (2026-12-27): python tools/lec_build.py → open_make·open_enc·title_kr·end_make → python tools/build_v092.py → python tools/make_dist.py
 """
 import glob
 import hashlib
@@ -62,6 +62,7 @@ BODY = """
 
 [ v0.92 에서 바뀐 것 ]
 
+  - 오프닝 동영상의 글 10장, 타이틀의 부제, 엔딩 7종의 이야기 화면 21장 한글화
   - 사관학교 강의 화면 23장 전부 한글화
     (듀얼맵 / 커서 / 이동 / 변형 / 공격 / 간접공격 / 턴 종료 / 장군 / FPW / 보충 / 거점 / 색적 / 날씨 등)
   - 실기시험·졸업시험 화면 5장과 사관학교 제목·부제를 원본 그림에서 새로 제작
