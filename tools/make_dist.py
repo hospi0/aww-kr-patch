@@ -11,6 +11,7 @@ v0.91 빌드 절차(2026-10-03):
      python tools/fix_punct_space.py    build/v091/track01_v091.bin --write   # 문장부호 뒤 공백(제자리)
      python tools/build_exam.py         build/v091/track01_v091.bin --align-only --write   # 시험 숫자 정렬
   3) python tools/make_dist.py
+v0.92 (2026-12-27): python tools/lec_build.py → python tools/build_v092.py → python tools/make_dist.py
 """
 import glob
 import hashlib
@@ -24,11 +25,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from isoread import TRACK1
+sys.path.insert(0, 'C:/claude/utils')
+import readme_head
 
-VER = 'v0.91'
+VER = 'v0.92'
 XDELTA = r'C:\claude\utils\xdelta.exe'
 NAME = 'AdvancedWorldWar_KR_' + VER
-BUILT = os.path.join(ROOT, 'build', 'v091', 'track01_v091.bin')
+BUILT = os.path.join(ROOT, 'build', 'v092', 'track01_v092.bin')
 TITLE = '어드밴스드 월드 워 천년제국의 흥망 (세가 새턴 일본판) 한글 패치 ' + VER
 ROMNAME = 'Advanced World War - Sennen Teikoku no Koubou - Last of the Millennium (Japan) (Rev B) (22M)'
 TRACKS = 24
@@ -41,15 +44,6 @@ def md5(p):
             h.update(b)
     return h.hexdigest().upper()
 
-
-HEAD = """{tracks}개의 트랙으로 이루어진 {rom} 의
-트랙 1번에 패치하시면 됩니다.
-
-원본md5 : {o}
-패치md5 : {d}
-
-입니다.
-"""
 
 BODY = """
 
@@ -64,6 +58,14 @@ BODY = """
   직접 적용:
     xdelta.exe -d -s "원본 트랙 1" "{patch}" "결과 파일"
   (Delta Patcher 같은 xdelta3 GUI 도구로 적용해도 됩니다. 원본이 다르면 xdelta 가 적용을 거부합니다.)
+
+
+[ v0.92 에서 바뀐 것 ]
+
+  - 사관학교 강의 화면 23장 전부 한글화
+    (듀얼맵 / 커서 / 이동 / 변형 / 공격 / 간접공격 / 턴 종료 / 장군 / FPW / 보충 / 거점 / 색적 / 날씨 등)
+  - 실기시험·졸업시험 화면 5장과 사관학교 제목·부제를 원본 그림에서 새로 제작
+  - 시험 화면의 "유닛" 을 게임 안 표기에 맞춰 "부대" 로 통일
 
 
 [ v0.91 에서 바뀐 것 ]
@@ -120,8 +122,8 @@ def main():
     assert got == want, ('패치 적용 결과가 빌드와 다름', got, want)
     kbin = ROMNAME + ' (Track 01) [KR].bin'
     shutil.copy2(XDELTA, os.path.join(d, 'xdelta.exe'))
-    readme = (TITLE + '\n' + '=' * 60 + '\n\n' + HEAD.format(tracks=TRACKS, rom=ROMNAME, o=o, d=want)
-              + BODY.format(bin=b, patch=patch))
+    readme = readme_head.head([(TRACKS, b, 1, o, want)]) + TITLE + '\n' + BODY.format(bin=b, patch=patch)
+    readme_head.check(readme)
     open(os.path.join(d, 'readme.txt'), 'wb').write(readme.replace('\n', '\r\n').encode('cp949'))
     open(os.path.join(d, '한글패치_적용.bat'), 'wb').write(
         BAT.format(bin=b, patch=patch, kbin=kbin).replace('\n', '\r\n').encode('cp949'))

@@ -2,6 +2,8 @@
 import os, struct, sys
 
 ROM_DIR = r"C:\claude\roms\ss\완료\Advanced World War - Sennen Teikoku no Koubou - Last of the Millennium (Japan) (Rev B) (22M)"
+if not os.path.isdir(ROM_DIR):   # 원본 보관 자리(읽기 전용)
+    ROM_DIR = "D:/hospi/My Documents/한글패치/SS/ss/" + os.path.basename(ROM_DIR)
 TRACK1 = os.path.join(ROM_DIR, "Advanced World War - Sennen Teikoku no Koubou - Last of the Millennium (Japan) (Rev B) (22M) (Track 01).bin")
 
 RAW = 2352
